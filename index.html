@@ -674,9 +674,9 @@ if __name__ == "__main__":
   </div>
 </footer>
 
-<div id="videoFullscreen" class="video-fullscreen-overlay" role="dialog" aria-modal="true" aria-label="Видео на весь экран">
+<div id="videoFullscreen" class="video-fullscreen-overlay" role="dialog" aria-modal="true" aria-label="Видео на весь экран" hidden>
   <button class="close-fullscreen" onclick="closeFullscreenVideo()" aria-label="Закрыть полноэкранное видео">✕</button>
-  <video controls autoplay playsinline src="ascii_editor_demo.mp4" aria-label="ASCII-видео"></video>
+  <video controls playsinline src="ascii_editor_demo.mp4" aria-label="ASCII-видео"></video>
   <span class="video-hint" data-i18n="videoHint">Нажмите ✕ для выхода</span>
 </div>
 
@@ -894,12 +894,14 @@ if __name__ == "__main__":
     overlayVideo.src = video.src;
     overlayVideo.currentTime = video.currentTime;
     overlay.classList.add('is-open');
+    overlay.removeAttribute('hidden');
     document.body.style.overflow = 'hidden';
     overlayVideo.play().catch(() => {});
   }
 
   function closeFullscreenVideo() {
     overlay.classList.remove('is-open');
+    overlay.setAttribute('hidden', '');
     overlayVideo.pause();
     overlayVideo.src = '';
     document.body.style.overflow = '';
