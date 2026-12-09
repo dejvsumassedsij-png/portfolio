@@ -97,25 +97,57 @@
   }
   .cta-outline:hover { background: var(--card-hover); border-color: var(--accent); color: var(--text); }
 
-  /* ===== Шапка ===== */
-  header { position: sticky; top: 0; z-index: 50; background: rgba(11, 14, 20, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-  html[data-theme="light"] header { background: rgba(247, 247, 244, 0.85); }
-  .top { display: flex; align-items: center; justify-content: space-between; height: 64px; flex-wrap: wrap; gap: 12px; }
+  /* ===== Шапка — Liquid Glass ===== */
+  header { position: sticky; top: 0; z-index: 50; }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 24px;
+    background: rgba(11, 14, 20, 0.55);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  }
+  html[data-theme="light"] .top {
+    background: rgba(247, 247, 244, 0.55);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
   .logo { font-family: ui-monospace, monospace; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
   .logo b { color: var(--accent); font-weight: 700; }
   nav { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
   nav a { font-size: 14px; font-weight: 500; color: var(--text-secondary); }
   nav a:hover { color: var(--text); }
   .nav-cta { margin-left: auto; }
-  #themeBtn { width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg2); color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: border-color var(--transition), color var(--transition), background var(--transition); }
-  #themeBtn:hover { border-color: var(--accent); color: var(--text); }
+  #themeBtn { width: 36px; height: 36px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; background: rgba(255, 255, 255, 0.05); color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: border-color var(--transition), color var(--transition), background var(--transition); }
+  #themeBtn:hover { border-color: var(--accent); color: var(--text); background: rgba(122, 162, 247, 0.15); }
   #themeBtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  html[data-theme="light"] #themeBtn {
+    border-color: rgba(0, 0, 0, 0.12);
+    background: rgba(0, 0, 0, 0.04);
+    color: var(--text-secondary);
+  }
+  html[data-theme="light"] #themeBtn:hover {
+    background: rgba(74, 90, 255, 0.15);
+    border-color: var(--accent);
+  }
 
   /* ===== Переключатель языка (пилюльки) ===== */
-  .lang { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg2); }
+  .lang { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 999px; background: rgba(255, 255, 255, 0.05); }
   .lang .pill { display: inline-flex; align-items: center; justify-content: center; min-height: 24px; border: 0; background: transparent; color: var(--text-secondary); font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; padding: 5px 10px; border-radius: 999px; cursor: pointer; line-height: 1; transition: background var(--transition), color var(--transition); }
   .lang .pill:hover { color: var(--text); }
   .lang .pill[aria-pressed="true"] { background: var(--accent); color: #0B0E14; }
+  html[data-theme="light"] .lang {
+    border-color: rgba(0, 0, 0, 0.12);
+    background: rgba(0, 0, 0, 0.04);
+  }
 
   /* ===== Герой ===== */
   section.hero { padding: 96px 0 112px; }
@@ -249,23 +281,32 @@
 <a class="skip" href="#uslugi">Перейти к услугам</a>
 
 <header>
-  <div class="wrap top">
-    <a href="#" class="logo" aria-label="Главная">Big<b>Rick</b></a>
-    <nav>
-      <a href="#uslugi" data-i18n="navWorks">Услуги</a>
-      <a href="#casey" data-i18n="navCasey">Кейсы</a>
-      <a href="#tech" data-i18n="navTech">Технические детали</a>
-      <a href="#obo-mne" data-i18n="navAbout">Обо мне</a>
-      <a href="#kontakty" class="nav-cta" data-i18n="navContacts">Контакты</a>
-    </nav>
-    <div class="lang" role="group" aria-label="Язык / Language">
-      <button type="button" class="pill" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
-      <button type="button" class="pill" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+  <div class="top">
+    <div class="wrap" style="display:flex; align-items:center; justify-content:space-between; width:100%; max-width:var(--max); margin:0 auto;">
+      <div style="display:flex; align-items:center; gap:16px;">
+        <a href="#" class="logo" aria-label="Главная">Big<b>Rick</b></a>
+        <nav>
+          <a href="#uslugi" data-i18n="navWorks">Услуги</a>
+          <a href="#casey" data-i18n="navCasey">Кейсы</a>
+          <a href="#tech" data-i18n="navTech">Технические детали</a>
+          <a href="#obo-mne" data-i18n="navAbout">Обо мне</a>
+          <a href="#kontakty" class="nav-cta" data-i18n="navContacts">Контакты</a>
+        </nav>
+        <a href="https://github.com/dejvsumassedsij-png" target="_blank" rel="noopener" style="font-family:ui-monospace,monospace;font-size:11px;font-weight:600;letter-spacing:0.08em;color:var(--text-secondary);text-decoration:none;border:1px solid rgba(255,255,255,0.12);border-radius:6px;padding:4px 10px;transition:all var(--transition);">
+          @dejvsumassedsij-png
+        </a>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="lang" role="group" aria-label="Язык / Language">
+          <button type="button" class="pill" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
+          <button type="button" class="pill" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <button id="themeBtn" aria-label="Переключить тему">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.78 12.78 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
     </div>
-    <button id="themeBtn" aria-label="Переключить тему">
-      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.78 12.78 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    </button>
   </div>
 </header>
 
@@ -636,7 +677,7 @@ if __name__ == "__main__":
       svc3Text: 'Короткие ролики, собранные из текстовых символов. Необычный визуал для Reels, TikTok, VK — внимание пользователя удерживается дольше, чем у обычного видео.',
       svcLink: 'Пример →',
       svc2Link: 'Вы уже находитесь на примере того как может выглядеть сайт (простенький пример)',
-      ctaDiscuss: 'Обсудить проект в Telegram',
+      ctaCase: 'Заказать такой же кейс',
       casesTitle: 'Кейсы: задача → решение → результат',
       casesSub: 'Ниже примеры того, что я могу сделать. Помеченные «демо» — готовые образцы, таких же я сделаю под ваш бизнес.',
       case1Step: 'Бот для кофейни',
@@ -663,7 +704,6 @@ if __name__ == "__main__":
       case3Solution: 'обычное видео переведено в ASCII-арт с временной стабильностью — картинка не мерцает.',
       case3ResultLabel: 'Результат:',
       case3Result: 'необычный визуал, который останавливает прокрутку и собирает просмотры.',
-      ctaCase: 'Заказать такой же кейс',
       techTitle: 'Технические детали',
       techSub: 'Для технических заказчиков и партнёров-студий. Остальное — на главной.',
       techH3: 'ASCII-рендерер video → текст',
@@ -695,7 +735,7 @@ if __name__ == "__main__":
       svc3Text: 'Short clips made of text characters. Unusual visual for Reels, TikTok, VK — holds user attention longer than regular video.',
       svcLink: 'Example →',
       svc2Link: 'You are looking at a simple example right now',
-      ctaDiscuss: 'Discuss project on Telegram',
+      ctaCase: 'Order a project like this',
       casesTitle: 'Case studies: task → solution → result',
       casesSub: 'Below are examples of what I can build. Marked “demo” — ready-made samples; I can build the same for your business.',
       case1Step: 'Bot for a coffee shop',
@@ -722,7 +762,6 @@ if __name__ == "__main__":
       case3Solution: 'regular video converted to ASCII art with temporal stability — the image does not flicker.',
       case3ResultLabel: 'Result:',
       case3Result: 'unusual visual that stops the scroll and collects views.',
-      ctaCase: 'Order a project like this',
       techTitle: 'Technical details',
       techSub: 'For technical clients and studio partners. Everything else is on the homepage.',
       techH3: 'ASCII renderer video → text',
@@ -793,7 +832,6 @@ if __name__ == "__main__":
   // ---------- Полноэкранное видео ----------
   const overlay = document.getElementById('videoFullscreen');
   const overlayVideo = overlay.querySelector('video');
-  const caseVideo = document.querySelector('.case-preview');
 
   function toggleFullscreenVideo(btn) {
     const video = btn.closest('.case-video-wrapper').querySelector('video');
