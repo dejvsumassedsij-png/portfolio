@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>БигРик — Telegram-боты и сайты под заказ</title>
 <meta name="description" content="Делаю Telegram-ботов, которые принимают заказы 24/7, и сайты, которые не теряют клиентов. Пишите в Telegram @Watir1.">
 <meta property="og:title" content="БигРик — Telegram-боты и сайты под заказ">
@@ -44,7 +44,7 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
   body {
     background: var(--bg);
     color: var(--text);
@@ -54,6 +54,7 @@
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
   ::selection { background: var(--accent-soft); color: var(--text); }
@@ -81,11 +82,13 @@
     text-decoration: none;
     transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
     will-change: transform;
+    min-height: 48px;
   }
   html[data-theme="light"] .cta { color: #FFFFFF; }
   .cta:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(122, 162, 247, 0.25); }
   .cta:active { transform: translateY(0); }
   .cta svg { width: 20px; height: 20px; fill: currentColor; }
+  .cta-full { width: 100%; }
 
   .cta-outline {
     background: transparent;
@@ -93,8 +96,6 @@
     border: 1px solid var(--border);
   }
   .cta-outline:hover { background: var(--card-hover); border-color: var(--accent); color: var(--text); }
-
-  .cta-full { width: 100%; }
 
   /* ===== Шапка ===== */
   header { position: sticky; top: 0; z-index: 50; background: rgba(11, 14, 20, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
@@ -145,7 +146,7 @@
   .service .link { font-size: 14px; font-weight: 600; color: var(--accent); margin-top: auto; }
   .service .link:hover { color: var(--accent-hover); }
 
-  /* =====ーケース ===== */
+  /* ===== ケース ===== */
   .cases { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
   @media (min-width: 760px) { .cases { grid-template-columns: repeat(2, 1fr); } }
   .case { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 16px; transition: border-color var(--transition); }
@@ -153,10 +154,17 @@
   .case .step { font-family: ui-monospace, monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); }
   .case h3 { font-size: 18px; font-weight: 700; line-height: 1.3; margin: 0; color: var(--text); }
   .case p { font-size: 14px; color: var(--text-secondary); margin: 0; line-height: 1.6; }
-  .case .demo { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 600; color: var(--accent); border: 1px solid var(--accent-soft); border-radius: 8px; padding: 8px 12px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: background var(--transition), border-color var(--transition); }
-  .case .demo:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
-  .case-preview { width: 100%; height: 160px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-family: ui-monospace, monospace; font-size: 12px; margin-bottom: 12px; }
-  .case-preview video { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; background: #000; display: block; }
+  .case-video-wrapper { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #000; margin-bottom: 12px; }
+  .case-preview { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; background: #000; display: block; }
+  .case-video-wrapper .fullscreen-btn { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border: 1px solid var(--border); border-radius: 6px; background: rgba(0,0,0,0.6); color: var(--text); font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; transition: background var(--transition), color var(--transition); }
+  .case-video-wrapper .fullscreen-btn:hover { background: var(--accent); color: #0B0E14; border-color: var(--accent); }
+
+  /* Видео на весь экран */
+  .video-fullscreen-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
+  .video-fullscreen-overlay video { width: 100%; height: 100vh; object-fit: contain; background: #000; }
+  .video-fullscreen-overlay .close-fullscreen { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; background: rgba(0,0,0,0.7); color: var(--text); font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 1010; transition: background var(--transition), color var(--transition); }
+  .video-fullscreen-overlay .close-fullscreen:hover { background: var(--accent); color: #0B0E14; border-color: var(--accent); }
+  .video-fullscreen-overlay .video-hint { position: absolute; bottom: 30px; color: var(--text-secondary); font-family: ui-monospace, monospace; font-size: 12px; background: rgba(0,0,0,0.6); padding: 6px 12px; border-radius: 20px; }
 
   /* ===== Технические детали ===== */
   .tech { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; }
@@ -179,18 +187,15 @@
   .contact-link .value { color: var(--text-secondary); font-family: ui-monospace, monospace; font-size: 13px; }
 
   /* ===== Футер ===== */
-  footer { border-top: 1px solid var(--border); padding: 56px 0 80px; color: var(--text-secondary); font-size: 14px; }
+  footer { border-top: 1px solid var(--border); padding: 40px 0 60px; color: var(--text-secondary); font-size: 14px; }
   footer .row { display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center; }
   @media (min-width: 640px) { footer .row { flex-direction: row; justify-content: space-between; text-align: left; } }
-  footer .footer-cta { margin-top: 8px; }
-  @media (min-width: 640px) { footer .footer-cta { margin-top: 0; } }
 
   .skip { position: absolute; left: -9999px; }
   .skip:focus { left: 12px; top: 12px; z-index: 100; background: var(--bg); padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; color: var(--text); text-decoration: none; }
   html { scroll-padding-top: 80px; }
   [id] { scroll-margin-top: 80px; }
 
-  /* Производительность: убираем анимации при réduite motion */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *:before, *:after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -201,7 +206,7 @@
     .wrap { padding: 0 16px; }
     .top { height: auto; padding: 10px 0; gap: 10px; align-items: center; }
     .logo { font-size: 15px; }
-    nav { gap: 14px; font-size: 13px; flex-wrap: wrap; justify-content: center; order: 3; width: 100%; margin-top: 8px; }
+    nav { gap: 14px; font-size: 13px; flex-wrap: wrap; order: 3; width: 100%; margin-top: 8px; justify-content: center; }
     nav a { padding: 6px 0; }
     .lang { order: 2; }
     #themeBtn { order: 4; width: 32px; height: 32px; }
@@ -229,13 +234,8 @@
     .tech .ascii { font-size: 8px; max-height: 40vh; }
     footer { padding: 32px 0 48px; }
     footer .row { gap: 16px; }
-    .cta-full { width: 100%; }
     body { font-size: 16px; }
-    /* Prevent horizontal scroll */
-    html, body { overflow-x: hidden; }
-    /* Better tap targets */
     a, button { min-height: 44px; }
-    * { -webkit-tap-highlight-color: transparent; }
   }
   @media (max-width: 480px) {
     .hero h1 { font-size: 24px; }
@@ -321,7 +321,6 @@
       <span class="tag">Видео → символы → соцсеть</span>
     </article>
   </div>
-  </div>
 </section>
 
 <!-- КЕЙСЫ -->
@@ -351,8 +350,14 @@
       <p><strong data-i18n="case3TaskLabel">Задача:</strong> <span data-i18n="case3Task">нужно привлечь внимание в ленте, где всё выглядит одинаково.</span></p>
       <p><strong data-i18n="case3SolutionLabel">Решение:</strong> <span data-i18n="case3Solution">обычное видео переведено в ASCII-арт с временной стабильностью — картинка не мерцает.</span></p>
       <p><strong data-i18n="case3ResultLabel">Результат:</strong> <span data-i18n="case3Result">необычный визуал, который останавливает прокрутку и собирает просмотры.</span></p>
-      <video class="case-preview" controls preload="metadata" src="ascii_editor_demo.mp4" aria-label="Демо ASCII-видео"></video>
+      <div class="case-video-wrapper">
+        <video class="case-preview" controls preload="metadata" src="ascii_editor_demo.mp4" aria-label="Демо ASCII-видео"></video>
+        <button class="fullscreen-btn" onclick="toggleFullscreenVideo(this)" aria-label="Развернуть видео на весь экран">⛶</button>
+      </div>
     </article>
+  </div>
+  <div class="section-cta" style="margin-top: 64px;">
+    <a href="https://t.me/Watir1" class="cta cta-full" target="_blank" rel="noopener" data-i18n="ctaCase">Заказать такой же кейс</a>
   </div>
 </section>
 
@@ -573,6 +578,12 @@ if __name__ == "__main__":
   </div>
 </footer>
 
+<div id="videoFullscreen" class="video-fullscreen-overlay" role="dialog" aria-modal="true" aria-label="Видео на весь экран" hidden>
+  <button class="close-fullscreen" onclick="closeFullscreenVideo()" aria-label="Закрыть полноэкранное видео">✕</button>
+  <video controls autoplay playsinline src="ascii_editor_demo.mp4" aria-label="ASCII-видео"></video>
+  <span class="video-hint" data-i18n="videoHint">Нажмите ✕ для выхода</span>
+</div>
+
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -624,6 +635,7 @@ if __name__ == "__main__":
       svc3Title: 'ASCII-видео для соцсетей',
       svc3Text: 'Короткие ролики, собранные из текстовых символов. Необычный визуал для Reels, TikTok, VK — внимание пользователя удерживается дольше, чем у обычного видео.',
       svcLink: 'Пример →',
+      svc2Link: 'Вы уже находитесь на примере того как может выглядеть сайт (простенький пример)',
       ctaDiscuss: 'Обсудить проект в Telegram',
       casesTitle: 'Кейсы: задача → решение → результат',
       casesSub: 'Ниже примеры того, что я могу сделать. Помеченные «демо» — готовые образцы, таких же я сделаю под ваш бизнес.',
@@ -651,20 +663,17 @@ if __name__ == "__main__":
       case3Solution: 'обычное видео переведено в ASCII-арт с временной стабильностью — картинка не мерцает.',
       case3ResultLabel: 'Результат:',
       case3Result: 'необычный визуал, который останавливает прокрутку и собирает просмотры.',
-      caseDemo: 'демо — могу сделать так же для вас',
       ctaCase: 'Заказать такой же кейс',
       techTitle: 'Технические детали',
       techSub: 'Для технических заказчиков и партнёров-студий. Остальное — на главной.',
       techH3: 'ASCII-рендерер video → текст',
       techP: 'Программа разбивает видео на кадры, считает яркость каждого участка и заменяет его текстовым символом. Светлее — плотнее знак, вместе рисуют свет, тень и движение.',
-      ctaTech: 'Обсудить техническую реализацию',
       aboutTitle: 'Обо мне',
       aboutSub: 'Коротко, честно, без извинений.',
       aboutH3: 'Кто я',
       aboutP1: '<b>Мне 13 лет. Я делаю ботов и сайты.</b> С оформлением и оплатой помогает родитель — поэтому если вам нужны договор или чек, это решаемо.',
       aboutP2: 'Если вам важнее портфолио и результат — посмотрите кейсы, я готов сделать тестовое задание. Никаких извинений за возраст: если работа сделана хорошо, она работает одинаково независимо от того, сколько лет её автору.',
-      ctaAbout: 'Написать в Telegram',
-      footerCTA: 'Написать в Telegram',
+      videoHint: 'Нажмите ✕ для выхода',
       navWorks: 'Услуги',
       navCasey: 'Кейсы',
       navTech: 'Технические детали',
@@ -713,20 +722,17 @@ if __name__ == "__main__":
       case3Solution: 'regular video converted to ASCII art with temporal stability — the image does not flicker.',
       case3ResultLabel: 'Result:',
       case3Result: 'unusual visual that stops the scroll and collects views.',
-      caseDemo: 'demo — I can build the same for you',
       ctaCase: 'Order the same case study',
       techTitle: 'Technical details',
       techSub: 'For technical clients and studio partners. Everything else is on the homepage.',
       techH3: 'ASCII renderer video → text',
       techP: 'The program splits video into frames, measures brightness of each area, and replaces it with a text character. Lighter — denser glyph; together they draw light, shadow, and motion.',
-      ctaTech: 'Discuss technical implementation',
       aboutTitle: 'About me',
       aboutSub: 'Short, honest, no apologies.',
       aboutH3: 'Who I am',
       aboutP1: '<b>I am 13 years old. I build bots and websites.</b> A parent helps with paperwork and payments — so if you need a contract or an invoice, that is solvable.',
       aboutP2: 'If portfolio and results matter more to you — check the case studies, I am ready to do a test task. No apologies for age: if the work is done well, it works the same regardless of how old its author is.',
-      ctaAbout: 'Write on Telegram',
-      footerCTA: 'Write on Telegram',
+      videoHint: 'Press ✕ to exit',
       navWorks: 'Services',
       navCasey: 'Case studies',
       navTech: 'Technical details',
@@ -754,7 +760,6 @@ if __name__ == "__main__":
       }
     });
 
-    // タイトル и og-мета не переводятся (остаются на русском, как бренд)
     document.documentElement.lang = next;
     try { localStorage.setItem('lang', next); } catch (e) {}
   }
@@ -765,7 +770,6 @@ if __name__ == "__main__":
     });
   });
 
-  // Инициализация языка
   try {
     const savedLang = localStorage.getItem('lang');
     if (savedLang === 'ru' || savedLang === 'en') {
@@ -784,6 +788,35 @@ if __name__ == "__main__":
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
+  });
+
+  // ---------- Полноэкранное видео ----------
+  const overlay = document.getElementById('videoFullscreen');
+  const overlayVideo = overlay.querySelector('video');
+  const caseVideo = document.querySelector('.case-preview');
+
+  function toggleFullscreenVideo(btn) {
+    const video = btn.closest('.case-video-wrapper').querySelector('video');
+    overlayVideo.src = video.src;
+    overlayVideo.currentTime = video.currentTime;
+    overlay.hidden = false;
+    overlayVideo.play().catch(() => {});
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeFullscreenVideo() {
+    overlay.hidden = true;
+    overlayVideo.pause();
+    overlayVideo.src = '';
+    document.body.style.overflow = '';
+  }
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeFullscreenVideo();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !overlay.hidden) closeFullscreenVideo();
   });
 </script>
 </body>
